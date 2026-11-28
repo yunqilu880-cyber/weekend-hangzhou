@@ -1,0 +1,4 @@
+.qoder/
+.*.qoder.site
+.qa/
+dist/
