@@ -147,6 +147,10 @@ function showToast(message) {
 function toggleFavorite(id) {
   const activity = getActivity(id);
   if (!activity) return;
+  if (activity.archive && !isSaved(id)) {
+    showToast('活动已结束，不能加入清单');
+    return;
+  }
   if (isSaved(id)) {
     state.favorites = state.favorites.filter(savedId => savedId !== id);
     saveFavorites();
@@ -272,10 +276,10 @@ function renderActivityCard(activity) {
   const saved = isSaved(activity.id);
   return `
     <article class="activity-card">
-      <button class="favorite-button ${saved ? 'is-saved' : ''}"
+      ${activity.archive && !saved ? '' : `<button class="favorite-button ${saved ? 'is-saved' : ''}"
         data-action="favorite" data-id="${activity.id}"
         aria-label="${saved ? '取消收藏' : '收藏'}${activity.name}"
-        aria-pressed="${saved}">${icon('heart')}</button>
+        aria-pressed="${saved}">${icon('heart')}</button>`}
       <button class="card-open" data-action="detail" data-id="${activity.id}" aria-label="查看${activity.name}详情">
         <div class="card-cover ${toneClass(activity)}">
           <img class="activity-image" src="${activity.image}" alt="${activity.name} · ${activity.imageCredit}" loading="lazy">
@@ -494,8 +498,8 @@ function renderDetail() {
     <main class="page page--detail" id="main-content">
       <div class="detail-topbar">
         <button class="back-button" data-action="detail-back">${icon('chevron-left')}返回</button>
-        <button class="favorite-button ${saved ? 'is-saved' : ''}" style="position:static;box-shadow:none"
-          data-action="favorite" data-id="${activity.id}" aria-label="${saved ? '取消收藏' : '收藏'}" aria-pressed="${saved}">${icon('heart')}</button>
+        ${activity.archive && !saved ? '' : `<button class="favorite-button ${saved ? 'is-saved' : ''}" style="position:static;box-shadow:none"
+          data-action="favorite" data-id="${activity.id}" aria-label="${saved ? '取消收藏' : '收藏'}" aria-pressed="${saved}">${icon('heart')}</button>`}
       </div>
       <div class="detail-cover ${toneClass(activity)}">
         <img class="activity-image" src="${activity.image}" alt="${activity.name} · ${activity.imageCredit}">
@@ -504,6 +508,7 @@ function renderDetail() {
       <p class="image-credit">图片：<a href="${activity.imageSource}" target="_blank" rel="noopener noreferrer">${activity.imageCredit} · 查看来源</a></p>
       <article class="detail-card">
         <h1 class="detail-title">${activity.name}</h1>
+        ${activity.archive ? '<p class="archive-notice">该活动已结束，以下为往期活动资料。</p>' : ''}
         <div class="detail-meta">
           <div class="detail-meta-row">
             <span class="detail-meta-icon">${icon('calendar')}</span>
@@ -533,9 +538,11 @@ function renderDetail() {
     <div class="detail-action-bar">
       <div class="detail-action-inner">
         <div class="detail-action-price"><span>票价起</span><strong>${priceText(activity.price)}</strong></div>
-        <button class="primary-button ${saved ? 'is-saved' : ''}" data-action="favorite" data-id="${activity.id}" aria-pressed="${saved}">
-          ${icon(saved ? 'check' : 'heart')}${saved ? '已在清单中' : '加入我的清单'}
-        </button>
+        ${activity.archive && !saved
+          ? '<span class="archived-action">活动已结束</span>'
+          : `<button class="primary-button ${saved ? 'is-saved' : ''}" data-action="favorite" data-id="${activity.id}" aria-pressed="${saved}">
+            ${icon(saved ? 'check' : 'heart')}${saved ? '已在清单中' : '加入我的清单'}
+          </button>`}
       </div>
     </div>
   `;

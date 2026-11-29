@@ -2595,3 +2595,25 @@ body { background: var(--site-bg); }
   .card-cover { height: 228px; }
   .detail-cover { height: 275px; }
 }
+
+.archive-notice {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: #F3EEE4;
+  color: #64523B;
+  font-size: 13px;
+  font-weight: 700;
+}
+.archived-action {
+  display: flex;
+  flex: 1;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #EDEEEA;
+  color: #606961;
+  font-size: 14px;
+  font-weight: 800;
+}
