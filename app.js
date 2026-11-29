@@ -318,10 +318,14 @@ function renderDiscover() {
     <main class="page" id="main-content">
       ${renderHeader()}
       <section class="hero">
-        <h1>周末<span>去哪儿</span></h1>
-        <p class="hero-subtitle">杭州周末，一分钟定下来</p>
+        <div class="hero-copy">
+          <p class="hero-kicker">HANGZHOU · WEEKEND GUIDE</p>
+          <h1>周末，<br><span>去点不一样的。</span></h1>
+          <p class="hero-subtitle">从演出、展览到城市漫游，杭州周末，一分钟定下来。</p>
+          <div class="hero-stats"><span><strong>${ACTIVITIES.length}</strong> 个精选活动</span><span>·</span><span><strong>${CATEGORIES.length}</strong> 种周末灵感</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span class="hero-orbit hero-orbit--one"></span><span class="hero-orbit hero-orbit--two"></span><span class="hero-sun">✳</span><span class="hero-art-label">周末<br>出发！</span><span class="hero-art-corner">WEEKEND<br>IN HANGZHOU</span></div>
       </section>
-      <div class="weather-strip">${icon('sun')}<span><strong>本周末：晴 6–18°C</strong>，适合出门</span></div>
       <button class="pick-callout" data-action="nav" data-view="pick">
         <span class="pick-callout-icon">${icon('dice')}</span>
         <span class="pick-callout-copy">
