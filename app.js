@@ -124,12 +124,12 @@ function filteredActivities() {
   return ACTIVITIES
     .filter(activity => state.category === '全部' || activity.category === state.category)
     .filter(activity => matchesFilters(activity, state.filters))
-    .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+    .sort((a, b) => Number(Boolean(a.archive)) - Number(Boolean(b.archive)) || `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 }
 
 function pickPool() {
   return ACTIVITIES
-    .filter(activity => matchesFilters(activity, state.pick))
+    .filter(activity => !activity.archive && matchesFilters(activity, state.pick))
     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 }
 
@@ -274,7 +274,6 @@ function renderFilters(scope = 'discover') {
 
 function renderActivityCard(activity) {
   const saved = isSaved(activity.id);
-  const meta = categoryMeta(activity.category);
   return `
     <article class="activity-card">
       <button class="favorite-button ${saved ? 'is-saved' : ''}"
@@ -283,9 +282,9 @@ function renderActivityCard(activity) {
         aria-pressed="${saved}">${icon('heart')}</button>
       <button class="card-open" data-action="detail" data-id="${activity.id}" aria-label="查看${activity.name}详情">
         <div class="card-cover ${toneClass(activity)}">
-          <span class="cover-index">HZ / ${String(ACTIVITIES.indexOf(activity) + 1).padStart(2, '0')}</span>
-          <span class="cover-icon">${icon(meta.icon)}</span>
-          <span class="cover-category">${activity.category}</span>
+          <img class="activity-image" src="${activity.image}" alt="${activity.name} · ${activity.imageCredit}" loading="lazy">
+          <span class="cover-category">${activity.archive ? '已结束 · 往期记录' : activity.category}</span>
+          ${activity.imageCredit.includes('场地') ? '<span class="cover-source-note">场地实景</span>' : ''}
           <span class="cover-date"><strong>${activity.date.slice(8)}</strong><small>${activity.date.slice(5, 7)}月</small></span>
         </div>
         <div class="card-content">
@@ -326,7 +325,12 @@ function renderDiscover() {
           <p class="hero-subtitle">演出、展览、市集与城市漫游。挑一件喜欢的事，出门看看杭州。</p>
           <div class="hero-stats"><span><strong>${ACTIVITIES.length}</strong> 个活动</span><span class="hero-stats-rule"></span><span><strong>${CATEGORIES.length}</strong> 类灵感</span></div>
         </div>
-        <div class="hero-art" aria-hidden="true"><span class="hero-art-top">NO. 01 / HANGZHOU</span><span class="hero-art-sun"></span><span class="hero-art-hill hero-art-hill--back"></span><span class="hero-art-hill hero-art-hill--front"></span><span class="hero-art-title">慢一点，<br>好好玩。</span><span class="hero-art-bottom">THE WEEKEND EDIT · 杭州</span></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-photo hero-photo--large"><img src="images/crybaby-exhibition.png" alt=""></div>
+          <div class="hero-photo hero-photo--top"><img src="images/wangsu-long-hangzhou.jpg" alt=""></div>
+          <div class="hero-photo hero-photo--bottom"><img src="images/cafeex-hangzhou.png" alt=""></div>
+          <span class="hero-art-label">杭州 · 周末活动图鉴</span>
+        </div>
       </section>
       <button class="pick-callout" data-action="nav" data-view="pick">
         <span class="pick-callout-icon">${icon('dice')}</span>
@@ -353,16 +357,15 @@ function renderDiscover() {
           ? `<div class="activity-grid">${activities.map(renderActivityCard).join('')}</div>`
           : renderEmpty('这组条件有点严格', '试试放宽预算或距离，好活动就在旁边。', '重置筛选', 'reset-filters')}
       </section>
-      <p class="data-note">活动信息为内置数据，出发前请以官方渠道公告为准</p>
+      <p class="data-note">图片来源见活动详情。时间、价格与开放安排请以主办方公告为准。</p>
     </main>
   `;
 }
 
 function renderListItem(activity) {
-  const meta = categoryMeta(activity.category);
   return `
     <article class="list-item">
-      <div class="list-art ${toneClass(activity)}">${icon(meta.icon)}</div>
+      <div class="list-art ${toneClass(activity)}"><img src="${activity.image}" alt="" loading="lazy"></div>
       <button class="list-main" data-action="detail" data-id="${activity.id}" aria-label="查看${activity.name}详情">
         <h3>${activity.name}</h3>
         <div class="list-date">${formatDate(activity.date)} ${activity.time} · ${priceText(activity.price)}</div>
@@ -392,14 +395,13 @@ function renderList() {
 }
 
 function renderPickResult(activity) {
-  const meta = categoryMeta(activity.category);
   const saved = isSaved(activity.id);
   return `
     <div class="draw-result">
       <div class="result-kicker">${icon('sparkles')}就是它了</div>
       <div class="pick-result-card">
         <div class="pick-cover ${toneClass(activity)}">
-          <span class="cover-icon">${icon(meta.icon)}</span>
+          <img class="activity-image" src="${activity.image}" alt="${activity.name} · ${activity.imageCredit}">
           <span class="cover-category">${activity.category}</span>
         </div>
         <div class="pick-result-content">
@@ -492,7 +494,6 @@ function renderPick() {
 function renderDetail() {
   const activity = getActivity(state.detailId);
   const saved = isSaved(activity.id);
-  const meta = categoryMeta(activity.category);
   return `
     <main class="page page--detail" id="main-content">
       <div class="detail-topbar">
@@ -501,9 +502,10 @@ function renderDetail() {
           data-action="favorite" data-id="${activity.id}" aria-label="${saved ? '取消收藏' : '收藏'}" aria-pressed="${saved}">${icon('heart')}</button>
       </div>
       <div class="detail-cover ${toneClass(activity)}">
-        <span class="cover-icon">${icon(meta.icon)}</span>
+        <img class="activity-image" src="${activity.image}" alt="${activity.name} · ${activity.imageCredit}">
         <span class="cover-category">${activity.category}</span>
       </div>
+      <p class="image-credit">图片：<a href="${activity.imageSource}" target="_blank" rel="noopener noreferrer">${activity.imageCredit} · 查看来源</a></p>
       <article class="detail-card">
         <h1 class="detail-title">${activity.name}</h1>
         <div class="detail-meta">

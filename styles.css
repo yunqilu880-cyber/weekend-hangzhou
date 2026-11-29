@@ -2466,3 +2466,128 @@ body {
   .section-heading .result-count { max-width: 105px; text-align: right; }
   .pick-callout { margin-bottom: 34px; }
 }
+
+/* Photo-led city guide */
+:root {
+  --site-bg: #FAF9F6;
+  --site-fg: #1C2420;
+  --site-accent: #C04430;
+  --site-muted: #59645D;
+  --site-border: #E6E7E1;
+  --shadow: 0 10px 30px rgba(30, 43, 34, .075);
+}
+body { background: var(--site-bg); }
+.topbar { border-bottom-color: #E8EAE5; }
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  min-height: 430px;
+  border: 1px solid #E8E7E0;
+  border-radius: 20px;
+  background: #F0EFEA;
+  color: var(--site-fg);
+}
+.hero-copy { padding: clamp(34px, 5vw, 70px); }
+.hero-kicker { color: var(--site-accent); }
+.hero h1 { font-size: clamp(44px, 5vw, 66px); line-height: 1.14; }
+.hero h1 span { color: var(--site-accent); }
+.hero-subtitle { color: #4E5A51; font-size: 17px; }
+.hero-stats { color: #566159; }
+.hero-stats strong { color: var(--site-fg); }
+.hero-stats-rule { background: #AAB2A8; }
+.hero-art {
+  display: grid;
+  grid-template-columns: 1.16fr .84fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  min-height: 430px;
+  padding: 14px;
+  background: #E8E8E1;
+}
+.hero-art::before { display: none; }
+.hero-photo { min-width: 0; min-height: 0; overflow: hidden; border-radius: 10px; background: #D9DED7; }
+.hero-photo--large { grid-row: 1 / 3; }
+.hero-photo img, .activity-image, .list-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-photo--large img { object-position: center 38%; }
+.hero-photo--top img { object-position: center 24%; }
+.hero-photo--bottom img { object-position: center 28%; }
+.hero-art-label {
+  position: absolute;
+  z-index: 2;
+  right: 27px;
+  bottom: 27px;
+  left: auto;
+  top: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: none;
+  color: #27382D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  transform: none;
+}
+.pick-callout { background: #EDF2E9; border-color: #DEE6D9; }
+.pick-callout:hover { background: #E6EEE1; }
+.pick-callout-icon { background: #D5E4D0; }
+.section-kicker { color: var(--site-accent); }
+.category-scroller .chip.is-active { background: #27372D; border-color: #27372D; }
+.filters { background: #FFFFFF; }
+.activity-card { border: 1px solid #E7E9E3; border-radius: 15px; background: #fff; }
+.card-cover, .pick-cover { height: 230px; background: #E7E9E4; }
+.card-cover::before, .card-cover::after,
+.pick-cover::before, .pick-cover::after,
+.detail-cover::before, .detail-cover::after { display: none; }
+.activity-image { object-position: center 35%; }
+.card-cover .activity-image { transition: transform 280ms ease; }
+@media (hover: hover) {
+  .activity-card:hover .activity-image { transform: scale(1.045); }
+}
+.cover-category, .cover-source-note {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.96);
+  color: #26342B;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+.cover-category { left: 12px; bottom: 12px; }
+.cover-source-note { right: 12px; bottom: 12px; }
+.cover-date { top: 12px; bottom: auto; left: 12px; right: auto; background: rgba(255,255,255,.96); }
+.card-content { padding: 18px 18px 20px; }
+.card-kicker { color: #8D4A3C; }
+.card-title { margin-bottom: 10px; font-size: 18px; }
+.price { color: var(--site-accent); }
+.favorite-button { background: rgba(255,255,255,.97); }
+.list-art { overflow: hidden; }
+.list-art img { object-position: center 30%; }
+.detail-cover { height: clamp(290px, 40vw, 430px); overflow: hidden; background: #E8EAE6; }
+.detail-cover .activity-image { object-position: center 32%; }
+.detail-cover .cover-category { top: 16px; bottom: auto; }
+.image-credit { margin: 8px 4px 0; color: var(--site-muted); font-size: 12px; }
+.image-credit a { color: #375D4A; text-underline-offset: 3px; }
+.pick-cover .activity-image { object-position: center 34%; }
+.pick-intro { background: #263D31; }
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 34px 28px 27px; }
+  .hero h1 { font-size: clamp(39px, 10vw, 51px); }
+  .hero-subtitle { font-size: 15px; }
+  .hero-art { min-height: 245px; height: 245px; padding: 8px; gap: 6px; }
+  .hero-art-label { right: 18px; bottom: 17px; font-size: 9px; }
+  .card-cover { height: 228px; }
+  .detail-cover { height: 275px; }
+}
