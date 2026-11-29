@@ -76,10 +76,6 @@ function getActivity(id) {
   return ACTIVITIES.find(activity => activity.id === id);
 }
 
-function categoryMeta(name) {
-  return CATEGORIES.find(category => category.name === name) || CATEGORIES[7];
-}
-
 function toneClass(activity) {
   const index = CATEGORIES.findIndex(category => category.name === activity.category);
   return `tone-${Math.max(0, index)}`;
@@ -584,10 +580,11 @@ function renderConfirmClear() {
 }
 
 function demoMiniCard(activity) {
-  const meta = categoryMeta(activity.category);
   return `
     <div class="demo-mini-card">
-      <div class="demo-mini-art ${toneClass(activity)}">${icon(meta.icon)}</div>
+      <div class="demo-mini-art">
+        <img src="${activity.image}" alt="" loading="lazy">
+      </div>
       <strong>${activity.name}</strong>
       <span>${priceText(activity.price)}</span>
     </div>
@@ -597,8 +594,8 @@ function demoMiniCard(activity) {
 function renderDemoVisual() {
   const step = state.demo.step;
   if (step === 0) {
-    const first = getActivity('mrmiss-ten-years');
-    const second = getActivity('songguo-comedy');
+    const first = getActivity('songguo-comedy');
+    const second = getActivity('xiaohai-xiangsheng');
     return `
       <div class="demo-stage-card">
         <h2 class="demo-mini-title">先缩小范围，再挑喜欢的</h2>
@@ -611,7 +608,7 @@ function renderDemoVisual() {
         </div>
         <div class="demo-mini-filters">
           <span class="demo-mini-chip is-active">预算：100 元内</span>
-          <span class="demo-mini-chip is-active">距离：10 km 内</span>
+          <span class="demo-mini-chip is-active">距离：20 km 内</span>
           <span class="demo-mini-chip">场景：室内</span>
         </div>
         <div class="demo-mini-list">${demoMiniCard(first)}${demoMiniCard(second)}</div>
@@ -630,7 +627,7 @@ function renderDemoVisual() {
     `;
   }
   if (step === 2) {
-    const activity = getActivity('mrmiss-ten-years');
+    const activity = getActivity('songguo-comedy');
     return `
       <div class="demo-stage-card">
         <div class="demo-heart-burst">${icon('heart')}</div>
@@ -644,12 +641,13 @@ function renderDemoVisual() {
     `;
   }
   if (step === 3) {
+    const activity = getActivity('songguo-comedy');
     return `
       <div class="demo-stage-card">
         <h2 class="demo-mini-title">我的清单 · 1 个安排</h2>
         <div class="demo-list-row">
-          <div class="demo-list-art tone-0">${icon('music')}</div>
-          <div><strong>Mr.Miss「十年之后」剧场巡回音乐会杭州站</strong><span>12月4日 周五 19:30 · ¥80 起</span></div>
+          <div class="demo-list-art"><img src="${activity.image}" alt="" loading="lazy"></div>
+          <div><strong>${activity.name}</strong><span>${formatDate(activity.date)} ${activity.time} · ${priceText(activity.price)}</span></div>
         </div>
         <p style="margin:16px 0 0;color:var(--site-muted);font-size:13px">按日期时间排好，周末安排一眼就懂。</p>
       </div>

@@ -1649,14 +1649,16 @@ a {
 }
 
 .demo-mini-art {
-  display: grid;
   height: 78px;
-  place-items: center;
+  overflow: hidden;
+  background: #E8EAE6;
 }
 
-.demo-mini-art .icon {
-  width: 32px;
-  height: 32px;
+.demo-mini-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .demo-mini-card strong {
@@ -1728,16 +1730,18 @@ a {
 }
 
 .demo-list-art {
-  display: grid;
   width: 58px;
   height: 58px;
-  place-items: center;
+  overflow: hidden;
   border-radius: 11px;
+  background: #E8EAE6;
 }
 
-.demo-list-art .icon {
-  width: 28px;
-  height: 28px;
+.demo-list-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .demo-list-row strong {
