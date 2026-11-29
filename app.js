@@ -225,6 +225,11 @@ function renderHeader() {
         <span class="brand-mark">${icon('sun')}</span>
         <span class="brand-name">周末去哪儿</span>
       </button>
+      <nav class="desktop-nav" aria-label="桌面主导航">
+        <button data-action="nav" data-view="discover" ${state.view === 'discover' ? 'aria-current="page"' : ''}>发现活动</button>
+        <button data-action="nav" data-view="pick" ${state.view === 'pick' ? 'aria-current="page"' : ''}>帮我选</button>
+        <button data-action="nav" data-view="list" ${state.view === 'list' ? 'aria-current="page"' : ''}>我的清单${state.favorites.length ? ` <span>${state.favorites.length}</span>` : ''}</button>
+      </nav>
       <button class="demo-button" data-action="demo-open">${icon('play')}演示</button>
     </header>
   `;
@@ -278,22 +283,19 @@ function renderActivityCard(activity) {
         aria-pressed="${saved}">${icon('heart')}</button>
       <button class="card-open" data-action="detail" data-id="${activity.id}" aria-label="查看${activity.name}详情">
         <div class="card-cover ${toneClass(activity)}">
+          <span class="cover-index">HZ / ${String(ACTIVITIES.indexOf(activity) + 1).padStart(2, '0')}</span>
           <span class="cover-icon">${icon(meta.icon)}</span>
           <span class="cover-category">${activity.category}</span>
+          <span class="cover-date"><strong>${activity.date.slice(8)}</strong><small>${activity.date.slice(5, 7)}月</small></span>
         </div>
         <div class="card-content">
+          <div class="card-kicker">${activity.category} <span>·</span> ${activity.indoor ? '室内' : '室外'}</div>
           <h3 class="card-title">${activity.name}</h3>
           <div class="card-meta">${icon('calendar')}<span>${formatDate(activity.date)} ${activity.time}</span></div>
           <div class="card-meta">${icon('pin')}<span>${activity.venue}</span></div>
           <div class="card-bottom">
             <span class="price ${activity.price === 0 ? 'is-free' : ''}">${priceText(activity.price)}</span>
             <span class="distance">${distanceText(activity.distance)}</span>
-          </div>
-          <div class="card-tags">
-            <span class="tag">${activity.category}</span>
-            <span class="tag ${activity.indoor ? 'tag--indoor' : 'tag--outdoor'}">
-              ${icon(activity.indoor ? 'home' : 'outdoor')}${activity.indoor ? '室内' : '室外'}
-            </span>
           </div>
         </div>
       </button>
@@ -319,12 +321,12 @@ function renderDiscover() {
       ${renderHeader()}
       <section class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker">HANGZHOU · WEEKEND GUIDE</p>
-          <h1>周末，<br><span>去点不一样的。</span></h1>
-          <p class="hero-subtitle">从演出、展览到城市漫游，杭州周末，一分钟定下来。</p>
-          <div class="hero-stats"><span><strong>${ACTIVITIES.length}</strong> 个精选活动</span><span>·</span><span><strong>${CATEGORIES.length}</strong> 种周末灵感</span></div>
+          <p class="hero-kicker">HANGZHOU / CITY WEEKEND JOURNAL</p>
+          <h1>给周末<br><span>一点新鲜感。</span></h1>
+          <p class="hero-subtitle">演出、展览、市集与城市漫游。挑一件喜欢的事，出门看看杭州。</p>
+          <div class="hero-stats"><span><strong>${ACTIVITIES.length}</strong> 个活动</span><span class="hero-stats-rule"></span><span><strong>${CATEGORIES.length}</strong> 类灵感</span></div>
         </div>
-        <div class="hero-art" aria-hidden="true"><span class="hero-orbit hero-orbit--one"></span><span class="hero-orbit hero-orbit--two"></span><span class="hero-sun">✳</span><span class="hero-art-label">周末<br>出发！</span><span class="hero-art-corner">WEEKEND<br>IN HANGZHOU</span></div>
+        <div class="hero-art" aria-hidden="true"><span class="hero-art-top">NO. 01 / HANGZHOU</span><span class="hero-art-sun"></span><span class="hero-art-hill hero-art-hill--back"></span><span class="hero-art-hill hero-art-hill--front"></span><span class="hero-art-title">慢一点，<br>好好玩。</span><span class="hero-art-bottom">THE WEEKEND EDIT · 杭州</span></div>
       </section>
       <button class="pick-callout" data-action="nav" data-view="pick">
         <span class="pick-callout-icon">${icon('dice')}</span>
@@ -336,16 +338,16 @@ function renderDiscover() {
       </button>
       <section aria-labelledby="category-title">
         <div class="section-heading">
-          <h2 id="category-title">挑一个类别</h2>
-          <span class="result-count">共 <strong>${ACTIVITIES.length}</strong> 个活动</span>
+          <div><p class="section-kicker">EXPLORE BY INTEREST</p><h2 id="category-title">从兴趣出发</h2></div>
+          <span class="result-count">找到你的周末节奏</span>
         </div>
         <div class="category-scroller">${renderCategoryChips()}</div>
       </section>
       ${renderFilters()}
       <section aria-labelledby="results-title">
         <div class="section-heading">
-          <h2 id="results-title">本周末好去处</h2>
-          <span class="result-count"><strong>${activities.length}</strong> 个符合条件</span>
+          <div><p class="section-kicker">THE CITY EDIT</p><h2 id="results-title">杭州活动精选</h2></div>
+          <span class="result-count">找到 <strong>${activities.length}</strong> 个活动</span>
         </div>
         ${activities.length
           ? `<div class="activity-grid">${activities.map(renderActivityCard).join('')}</div>`
@@ -598,7 +600,7 @@ function renderDemoVisual() {
     return `
       <div class="demo-stage-card">
         <h2 class="demo-mini-title">先缩小范围，再挑喜欢的</h2>
-        <div class="demo-mini-weather">${icon('sun')}本周末：晴 6–18°C，适合出门</div>
+        <div class="demo-mini-weather">${icon('compass')}按喜欢的类型，发现杭州好去处</div>
         <div class="demo-mini-chips">
           <span class="demo-mini-chip is-active">演出</span>
           <span class="demo-mini-chip">展览</span>
